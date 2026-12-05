@@ -39,7 +39,7 @@ if command -v dnf >/dev/null; then
     alias dnfup='sudo /usr/bin/dnf update -y --refresh'
     alias dnfug='sudo /usr/bin/dnf upgrade -y --refresh'
     alias dnful='sudo /usr/bin/dnf history undo last'
-    alias dnftail='sudo /usr/bin/dnf history --reverse last-9..last'
+    alias dnftail='sudo /usr/bin/dnf history list --reverse last-9..last'
     dnfsearch() {
         if [[ -n "$@" ]]; then
             sudo /usr/bin/dnf search "$@"
