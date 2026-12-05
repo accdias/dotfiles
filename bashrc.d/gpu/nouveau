@@ -1,3 +1,0 @@
-# ~/.bashrc.d/gpu/nvidia
-# dnf install mesa-dri-drivers
-export LIBVA_DRIVER_NAME=nouveau
