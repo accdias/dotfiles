@@ -105,8 +105,8 @@ umask 027
 
 # >>> mamba initialize >>>
 # !! Contents within this block are managed by 'mamba shell init' !!
-export MAMBA_EXE='/home/accdias/miniforge3/bin/mamba';
-export MAMBA_ROOT_PREFIX='/home/accdias/miniforge3';
+export MAMBA_EXE="$HOME/miniforge3/bin/mamba";
+export MAMBA_ROOT_PREFIX="$HOME/miniforge3";
 __mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__mamba_setup"
@@ -119,21 +119,15 @@ unset __mamba_setup
 # Init starship prompt
 if [[ -x "$(command -v starship)" ]]; then
     export STARSHIP_CONFIG=~/.config/starship.toml
-    source <(/home/accdias/miniforge3/bin/starship init bash --print-full-init)
-    source <(/home/accdias/miniforge3/bin/starship completions bash)
+    source <(starship init bash --print-full-init)
+    source <(starship completions bash)
 fi
 [[ -x "$(command -v herdr)" ]] && source <(herdr completion bash)
 [[ -x "$(command -v fzf)" ]] && source <(fzf --bash)
 [[ -x "$(command -v dircolors)" ]] && [[ -r ~/.dir_colors ]] && source <(dircolors ~/.dir_colors)
-
-# opencode
-export PATH=/home/accdias/.opencode/bin:$PATH
-
-export STM32_PRG_PATH=/home/accdias/Apps/STM32Cube/bin
 
 # Whenever displaying the prompt, write the previous line to disk
 case ";${PROMPT_COMMAND:-};" in
     *";history -a;"*) ;;
     *) PROMPT_COMMAND="history -a${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;;
 esac
-
