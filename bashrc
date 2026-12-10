@@ -48,7 +48,10 @@ shopt -s histappend
 
 # History Options
 # Don't put duplicate lines in the history.
-HISTCONTROL=$HISTCONTROL${HISTCONTROL+,}erasedups
+case ":${HISTCONTROL:-}:" in
+    *":erasedups:"*) ;;
+    *) HISTCONTROL="${HISTCONTROL}${HISTCONTROL:+:}erasedups" ;;
+esac
 # Ignore some controlling instructions
 # HISTIGNORE is a colon-delimited list of patterns which should be excluded.
 # The '&' is a special pattern which suppresses duplicate entries.
@@ -129,5 +132,8 @@ export PATH=/home/accdias/.opencode/bin:$PATH
 export STM32_PRG_PATH=/home/accdias/Apps/STM32Cube/bin
 
 # Whenever displaying the prompt, write the previous line to disk
-PROMPT_COMMAND="history -a"
+case ";${PROMPT_COMMAND:-};" in
+    *";history -a;"*) ;;
+    *) PROMPT_COMMAND="history -a${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;;
+esac
 
