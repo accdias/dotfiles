@@ -90,9 +90,6 @@ shopt -s checkwinsize
 # Functions
 [[ -r "${HOME}/.bashrc.d/common/functions" ]] && source "${HOME}/.bashrc.d/common/functions"
 
-# Prompts
-[[ -r "${HOME}/.bashrc.d/common/prompts" ]] && source "${HOME}/.bashrc.d/common/prompts"
-
 # See help cd. Also do NOT export it to prevent
 # weird behavior on shell scripts due to cd being
 # more verbose when CDPATH is set.gg
@@ -107,13 +104,15 @@ umask 027
 # !! Contents within this block are managed by 'mamba shell init' !!
 export MAMBA_EXE="$HOME/miniforge3/bin/mamba";
 export MAMBA_ROOT_PREFIX="$HOME/miniforge3";
-__mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__mamba_setup"
-else
-    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+if [ -x "$MAMBA_EXE" ]; then
+    __mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+        eval "$__mamba_setup"
+    else
+        alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+    fi
+    unset __mamba_setup
 fi
-unset __mamba_setup
 # <<< mamba initialize <<<
 
 # Init starship prompt

@@ -13,56 +13,43 @@ if [[ -n "${CDPATH}" ]]; then
 fi
 
 # less aliases
-if [[ -r /usr/bin/less ]]; then
-    alias less='less -r'                              # raw control characters
+if command -v less >/dev/null 2>&1; then
+    alias less='less -R'                              # raw control characters
 fi
 
 # grep aliases
-if [[ -r /usr/bin/grep ]]; then
-    alias grep='grep --color'                         # show differences in colour
-    alias cgrep='egrep --color -v "^\s*(#|;|$)"' # strip comments from files
-    alias egrep='egrep --color'                  # show differences in colour
-    alias fgrep='fgrep --color'                  # show differences in colour
+if command -v grep >/dev/null 2>&1; then
+    alias grep='grep --color=auto'                    # show differences in colour
+    alias cgrep='grep -E --color=auto -v "^\s*(#|;|$)"' # strip comments from files
 fi
 
-if [[ -r /usr/bin/ls ]]; then
-    alias ls='ls -hF --color=tty --group-directories-first --hyperlink' # classify files in colour show directories on top
-    # alias dir='ls --color=auto --format=vertical'
-    # alias vdir='ls --color=auto --format=long'
-    # alias ll='ls -l' # long list
-    # alias la='ls -A' # all but . and ..
-    # alias l='ls -CF' #
+if command -v ls >/dev/null 2>&1; then
+    alias ls='ls -hF --color=auto --group-directories-first --hyperlink' # classify files in colour show directories on top
 fi
 
-# Prefer exa if available
-if [[ -r /usr/bin/exa ]]; then
-    # classify files in colour show directories on top
-    alias ls='/usr/bin/exa -F --color=auto --icons --group-directories-first'
+# Prefer lsd/eza/exa if available
+if command -v exa >/dev/null 2>&1; then
+    alias ls='exa -F --color=auto --icons --group-directories-first'
 fi
-
-# Prefer exa if available
-if [[ -r /usr/bin/eza ]]; then
-    # classify files in colour show directories on top
-    alias ls='/usr/bin/eza -F --color=auto --icons --group-directories-first'
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza -F --color=auto --icons --group-directories-first'
 fi
-
-# Prefer lsd if available
-if [[ -r /usr/bin/lsd ]]; then
-    # classify files in colour show directories on top
-    alias ls='/usr/bin/lsd'
+if command -v lsd >/dev/null 2>&1; then
+    alias ls='lsd'
 fi
 
 # give the sum of values from a file
 alias sumfile="awk 'BEGIN{s=0}{s=s+\$0}END{print s}'"
 
 # curl based aliases and functions
-if [[ -r /usr/bin/curl ]]; then
+if command -v curl >/dev/null 2>&1; then
     alias myip='curl -s -o- http://ip4.me/api/ | cut -d, -f2 && curl -s -o- http://ip6.me/api/ | cut -d, -f2'
     alias weather='curl wttr.in'
     alias tempo='curl wttr.in'
 
     # Fetchs a file from an URL
     fetchit() {
+        local filename
         filename=$(basename "$1")
         filename=${filename/\?*/}
         if [[ -n "$1" ]] && [[ -n "${filename}" ]]; then
@@ -72,9 +59,9 @@ if [[ -r /usr/bin/curl ]]; then
 fi
 
 # OpenSSH shortcuts
-if [[ -r /usr/bin/ssh-copy-id ]]; then
+if command -v ssh-copy-id >/dev/null 2>&1; then
     copy-id() {
-        if [[ -n "$@" ]]; then
+        if [[ $# -gt 0 ]]; then
             ssh-copy-id -i ~/.ssh/pki/accdias/id_rsa.pub "$@"
         else
             echo "Usage: copy-id <host>"
@@ -82,20 +69,20 @@ if [[ -r /usr/bin/ssh-copy-id ]]; then
     }
 fi
 
-if [[ -r /usr/bin/ssh-keygen ]]; then
+if command -v ssh-keygen >/dev/null 2>&1; then
     pubkey() {
-        if [[ -n "$@" ]]; then
-            ssh-keygen -y -f "$@" > "$@".pub
+        if [[ $# -gt 0 ]]; then
+            ssh-keygen -y -f "$1" > "$1.pub"
         else
             echo "Usage: pubkey <private-key-file>"
         fi
     }
 fi
 
-if [[ -r /usr/bin/chage ]]; then
+if command -v chage >/dev/null 2>&1; then
     noage() {
-        if [[ -n "$@" ]]; then
-            ssh $1 "sudo chage -I -1 -m 0 -M 99999 -E -1 $2"
+        if [[ $# -ge 2 ]]; then
+            ssh "$1" "sudo chage -I -1 -m 0 -M 99999 -E -1 $2"
         else
             echo "Usage: noage <host> <account>"
         fi
@@ -103,25 +90,25 @@ if [[ -r /usr/bin/chage ]]; then
 fi
 
 # Do we have vimx installed?
-if [[ -r /usr/bin/vimx ]]; then
-    alias vim='/usr/bin/vimx'
+if command -v vimx >/dev/null 2>&1; then
+    alias vim='vimx'
 fi
 
 # Convert human sizes to bytes
-if [[ -r /usr/bin/numfmt ]]; then
+if command -v numfmt >/dev/null 2>&1; then
     alias bytes='numfmt --from=iec'
 fi
 
 # ffmpeg aliases
-if [[ -r /usr/bin/ffmpeg ]]; then
+if command -v ffmpeg >/dev/null 2>&1; then
     alias addsrt='echo ffmpeg -i "${1}" -i "${1/.mp4/.srt}" c:v copy -c:a copy -c:s mov_text "${1/.mp4/-srt.mp4}"'
     alias mkv2mp4='echo ffmpeg -i "${1}" -codec copy "${1/.mkv/.mp4}"'
     alias avi2mp4='echo ffmpeg -i "${1}" -codec copy "${1/.avi/.mp4}"'
 fi
 
 # source platform specific aliases
-if [[ -r ~/.bashrc.d/${OSCODENAME}/aliases ]]; then
-    source ~/.bashrc.d/${OSCODENAME}/aliases
+if [[ -r "$HOME/.bashrc.d/${OSCODENAME}/aliases" ]]; then
+    source "$HOME/.bashrc.d/${OSCODENAME}/aliases"
 fi
 
 # EOF

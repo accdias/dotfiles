@@ -1,83 +1,82 @@
 # ~/.bashrc.d/linux/aliases
 #
 # RPM based aliases and functions
-if command -v rpm >/dev/null; then
+if command -v rpm >/dev/null 2>&1; then
     changelog() {
-        if [[ -n "$@" ]]; then
-            sudo rpm -q --changelog "$@" | less
+        if [[ $# -gt 0 ]]; then
+            rpm -q --changelog "$@" | less
         fi
     }
-     rpmql() {
-        if [[ -n "$@" ]]; then
-            sudo rpm -ql "$@"
+    rpmql() {
+        if [[ $# -gt 0 ]]; then
+            rpm -ql "$@"
         fi
     }
-     rpmqf() {
-        if [[ -n "$@" ]]; then
-            sudo rpm -qf "$@"
+    rpmqf() {
+        if [[ $# -gt 0 ]]; then
+            rpm -qf "$@"
         fi
     }
-
 fi
 
-# Set vimdiff as default method for merging
-if command -v rpmconf >/dev/null; then
-    alias rpmconf='sudo /usr/sbin/rpmconf -fvimdiff'
+# Use $MERGE (env frontend) for rpmconf merges
+if command -v rpmconf >/dev/null 2>&1; then
+    alias rpmconf='sudo env MERGE="${MERGE:-/usr/bin/nvim -d}" rpmconf -f env'
 fi
 
 # gsettings based aliases and functions
-if command -v gsettings >/dev/null; then
+if command -v gsettings >/dev/null 2>&1; then
     wallpaper() {
-        if [[ -n "$@" ]]; then
-            gsettings set org.gnome.desktop.background picture-uri file://$@
+        if [[ $# -gt 0 ]]; then
+            gsettings set org.gnome.desktop.background picture-uri "file://$1"
         fi
     }
 fi
 
 # Do we have DNF?
-if command -v dnf >/dev/null; then
-    alias dnfup='sudo /usr/bin/dnf update -y --refresh'
-    alias dnfug='sudo /usr/bin/dnf upgrade -y --refresh'
-    alias dnful='sudo /usr/bin/dnf history undo last'
-    alias dnftail='sudo /usr/bin/dnf history list --reverse last-9..last'
+if command -v dnf >/dev/null 2>&1; then
+    alias dnfup='sudo dnf update --refresh'
+    alias dnfug='sudo dnf upgrade --refresh'
+    alias dnful='sudo dnf history undo last'
+    alias dnftail='sudo dnf history list --reverse last-9..last'
     dnfsearch() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf search "$@"
+        if [[ $# -gt 0 ]]; then
+            dnf search "$@"
         else
             echo "Usage: dnfsearch <something>"
         fi
     }
     dnfinfo() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf info "$@"
+        if [[ $# -gt 0 ]]; then
+            dnf info "$@"
         else
             echo "Usage: dnfinfo <package>"
         fi
     }
     dnfi() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf install "$@"
+        if [[ $# -gt 0 ]]; then
+            sudo dnf install "$@"
         else
             echo "Usage: dnfi <package>"
         fi
     }
     dnfrm() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf remove "$@"
+        if [[ $# -gt 0 ]]; then
+            sudo dnf remove "$@"
         else
             echo "Usage: dnfrm <package>"
         fi
     }
     dnfprovides() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf provides "$@" | grep -Ev '^(Repo|Matched|Filename|$)'
+        if [[ $# -gt 0 ]]; then
+            dnf provides "$@" | grep -Ev '^(Repo|Matched|Filename|$)'
         else
             echo "Usage: dnfprovides <something>"
         fi
     }
     dnflist() {
-        if [[ -n "$@" ]]; then
-            sudo /usr/bin/dnf repoquery -l "$@"
+        if [[ $# -gt 0 ]]; then
+            dnf repoquery -l "$@"
         else
             echo "Usage: dnflist <package>"
         fi
@@ -103,28 +102,34 @@ if command -v apt-get >/dev/null; then
 fi
 
 # Do we have sxconsole installed?
-if command -v sxconsole >/dev/null; then
-    alias sxc='sxconsole $@ -R ~/Downloads -ME'
+if command -v sxconsole >/dev/null 2>&1; then
+    sxc() {
+        sxconsole "$@" -R ~/Downloads -ME
+    }
 fi
 
 # Do we have ether-wake installed?
-if command -v ether-wake >/dev/null; then
-    alias wakeup='sudo ether-wake -i enp1s0'
+if command -v ether-wake >/dev/null 2>&1; then
+    wakeup() {
+        sudo ether-wake -i "${WOL_IFACE:-enp1s0}" "$@"
+    }
 fi
 
 # GitHub Notes system
-if command -v gh >/dev/null; then
-    alias note="gh gist edit $GIST_GENERAL"
-    alias kb="gh gist edit $GIST_KNOWLEDGE"
-    alias todo="gh gist edit $GIST_TODO"
+if command -v gh >/dev/null 2>&1; then
+    alias note='gh gist edit "$GIST_GENERAL"'
+    alias kb='gh gist edit "$GIST_KNOWLEDGE"'
+    alias todo='gh gist edit "$GIST_TODO"'
 fi
 
-if command -v sshpass >/dev/null; then
-    export SSHPASS=$(secret-tool lookup server SSHPASS user sshpass key password)
-    alias sshp='sshpass -e ssh -oStrictHostKeyChecking=no'
+if command -v sshpass >/dev/null 2>&1 && command -v secret-tool >/dev/null 2>&1; then
+    sshp() {
+        SSHPASS="$(secret-tool lookup server SSHPASS user sshpass key password)" \
+            sshpass -e ssh -oStrictHostKeyChecking=no "$@"
+    }
 fi
 
-if command -v kitty >/dev/null; then
+if command -v kitty >/dev/null 2>&1; then
     alias icat='kitty +kitten icat'
 fi
 # EOF
