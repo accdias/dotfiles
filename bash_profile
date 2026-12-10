@@ -77,5 +77,10 @@ fi
 # Set default directory for config files
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 
+# Set default editor/pager/merge tool
+export EDITOR="/usr/bin/nvim"
+export MANPAGER="/usr/bin/nvim +Man!"
+export MERGE="/usr/bin/nvim -d"
+
 # JIC
 tput init
