@@ -68,41 +68,6 @@ shopt -s checkwinsize
 # Any completions you add in ~/.bash_completion are sourced last.
 [[ -r /etc/bash_completion ]] && . /etc/bash_completion
 
-# History Options
-#
-# Don't put duplicate lines in the history.
-export HISTCONTROL=$HISTCONTROL${HISTCONTROL+,}erasedups
-#
-# Ignore some controlling instructions
-# HISTIGNORE is a colon-delimited list of patterns which should be excluded.
-# The '&' is a special pattern which suppresses duplicate entries.
-export HISTIGNORE=$'[ \t]*:&:[fb]g:exit'
-#export HISTIGNORE=$'[ \t]*:&:[fb]g:exit:ls*:dmesg:htop:top:mount*:umount*:df*:du*:history*:cd*:sync:grep*:ps*'
-#
-# Save a "bit" more lines on the history
-export HISTSIZE=1000000
-#
-# Whenever displaying the prompt, write the previous line to disk
-export PROMPT_COMMAND="history -a"
-#
-# Set vim as my default editor
-export EDITOR=vim
-#
-# Use vimdiff as the frontend for merging with rpmconf
-export MERGE=vimdiff
-
-# Themes settings for QT applications
-export QT_QPA_PLATFORMTHEME=qt5ct
-export QT_AUTO_SCREEN_SCALE_FACTOR=1
-
-# Set Video Accelleration Driver
-[[ -r "${HOME}/.bash_gpu" ]] && source "${HOME}/.bash_gpu"
-
-# See help cd. Also do NOT export it to prevent
-# weird behavior on shell scripts due to cd being
-# more verbose when CDPATH is set.gg
-CDPATH=.:~:~/git
-
 # Color helper variables
 [[ -r "${HOME}/.bashrc.d/common/colors" ]] && source "${HOME}/.bashrc.d/common/colors"
 
@@ -119,10 +84,6 @@ CDPATH=.:~:~/git
 # /etc/profile sets 022, removing write perms to group + others.
 # Set a more restrictive umask: i.e. no exec perms for others:
 umask 027
-
-export PYTHONWARNINGS="ignore"
-#export MANPAGER='nvim +Man!'
-#export MANPAGER='vim +MANPAGER --not-a-term -'
 
 # >>> mamba initialize >>>
 # !! Contents within this block are managed by 'mamba shell init' !!
