@@ -74,9 +74,6 @@ fi
 #     fi
 # fi
 
-# Disable pygame nag prompt
-export PYGAME_HIDE_SUPPORT_PROMPT=yes
-
 # Set default directory for config files
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 
