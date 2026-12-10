@@ -56,9 +56,6 @@ HISTCONTROL=$HISTCONTROL${HISTCONTROL+,}erasedups
 HISTIGNORE=$'[ \t]*:&:[fb]g:exit:ls*:dmesg:htop:top:mount*:umount*:df*:du*:history*:cd*:sync:grep*:ps*'
 # Save a "bit" more lines on the history
 HISTSIZE=1000000
-# Whenever displaying the prompt, write the previous line to disk
-PROMPT_COMMAND="history -a"
-
 #
 shopt -s checkwinsize
 
@@ -130,3 +127,7 @@ fi
 export PATH=/home/accdias/.opencode/bin:$PATH
 
 export STM32_PRG_PATH=/home/accdias/Apps/STM32Cube/bin
+
+# Whenever displaying the prompt, write the previous line to disk
+PROMPT_COMMAND="history -a"
+
