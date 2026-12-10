@@ -18,7 +18,7 @@ diffFilter = delta --color-only
 ui = true
 
 [push]
-default = matching
+default = simple
 
 [alias]
 co = checkout
@@ -30,14 +30,14 @@ adog = log --all --decorate --oneline --graph
 l1 = log --oneline
 
 [merge]
-tool = vimdiff
+tool = nvimdiff
 conflictstyle = zdiff3
 
 [init]
 defaultBranch = main
 
 [credential]
-helper = /usr/lib/git-core/git-credential-libsecret
+helper = libsecret
 
 [column]
 ui = auto
