@@ -29,6 +29,12 @@ pr = pull --rebase
 adog = log --all --decorate --oneline --graph
 l1 = log --oneline
 
+[pull]
+rebase = true
+
+[fetch]
+prune = true
+
 [merge]
 tool = nvimdiff
 conflictstyle = zdiff3
@@ -52,3 +58,7 @@ enabled = true
 algorithm = histogram
 colorMoved = default
 mnemonicPrefix = true
+tool = nvimdiff
+
+[difftool]
+prompt = false
