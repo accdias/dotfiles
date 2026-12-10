@@ -46,6 +46,19 @@ shopt -s histappend
 # for example, cd /vr/lgo/apaache would find /var/log/apache
 # shopt -s cdspell
 
+# History Options
+# Don't put duplicate lines in the history.
+HISTCONTROL=$HISTCONTROL${HISTCONTROL+,}erasedups
+# Ignore some controlling instructions
+# HISTIGNORE is a colon-delimited list of patterns which should be excluded.
+# The '&' is a special pattern which suppresses duplicate entries.
+#HISTIGNORE=$'[ \t]*:&:[fb]g:exit'
+HISTIGNORE=$'[ \t]*:&:[fb]g:exit:ls*:dmesg:htop:top:mount*:umount*:df*:du*:history*:cd*:sync:grep*:ps*'
+# Save a "bit" more lines on the history
+HISTSIZE=1000000
+# Whenever displaying the prompt, write the previous line to disk
+PROMPT_COMMAND="history -a"
+
 #
 shopt -s checkwinsize
 
@@ -79,6 +92,11 @@ shopt -s checkwinsize
 
 # Prompts
 [[ -r "${HOME}/.bashrc.d/common/prompts" ]] && source "${HOME}/.bashrc.d/common/prompts"
+
+# See help cd. Also do NOT export it to prevent
+# weird behavior on shell scripts due to cd being
+# more verbose when CDPATH is set.gg
+#CDPATH=.:~:~/git
 
 # Umask
 # /etc/profile sets 022, removing write perms to group + others.
